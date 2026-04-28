@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バズ投稿チェックリスト｜テツヤ特典①</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #E8192C;
+    --navy: #0D1B3E;
+    --yellow: #FFD700;
+    --light: #F8F5F0;
+    --gray: #6B7280;
+    --check-green: #10B981;
+  }
+
+  body {
+    background: var(--light);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--navy);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ヘッダー */
+  .header {
+    background: var(--navy);
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: var(--red);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 60px;
+    width: 120px; height: 120px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 span {
+    color: var(--yellow);
+  }
+  .header-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    margin-top: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* メッセージ */
+  .message-box {
+    background: linear-gradient(135deg, #FFF9E6 0%, #FFF3CC 100%);
+    border-left: 4px solid var(--yellow);
+    margin: 28px 40px;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #5a4a00;
+  }
+
+  /* セクション */
+  .section {
+    padding: 0 40px 28px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    background: var(--navy);
+    color: #fff;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .section-label {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  .section-label span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray);
+    margin-left: 8px;
+  }
+
+  /* チェックアイテム */
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #F9FAFB;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .check-item:hover {
+    border-color: var(--check-green);
+    background: #F0FDF4;
+  }
+  .check-item.checked {
+    border-color: var(--check-green);
+    background: #F0FDF4;
+  }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid #D1D5DB;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    background: #fff;
+  }
+  .check-item.checked .check-box {
+    background: var(--check-green);
+    border-color: var(--check-green);
+  }
+  .check-box svg {
+    display: none;
+  }
+  .check-item.checked .check-box svg {
+    display: block;
+  }
+  .check-text {
+    flex: 1;
+  }
+  .check-main {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .check-sub {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .check-item.checked .check-main {
+    color: #059669;
+  }
+
+  /* 重要度バッジ */
+  .priority {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .priority.high {
+    background: #FEE2E2;
+    color: var(--red);
+  }
+  .priority.mid {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #E5E7EB, transparent);
+    margin: 8px 40px 24px;
+  }
+
+  /* スコア */
+  .score-box {
+    margin: 0 40px 32px;
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 24px 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .score-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+  }
+  .score-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--yellow);
+  }
+  .score-total {
+    font-size: 18px;
+    color: rgba(255,255,255,0.5);
+  }
+  .score-bar-wrap {
+    flex: 1;
+  }
+  .score-bar-bg {
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .score-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--yellow), #FF6B6B);
+    border-radius: 99px;
+    transition: width 0.6s ease;
+  }
+  .score-message {
+    font-size: 13px;
+    margin-top: 10px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* フッター */
+  .footer {
+    background: var(--navy);
+    padding: 20px 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .footer strong {
+    color: var(--yellow);
+    font-size: 14px;
+  }
+
+  @media print {
+    .check-item { cursor: default; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="badge">購入者限定特典 ①</div>
+    <h1>投稿前に必ず確認！<br><span>バズ投稿チェックリスト</span></h1>
+    <p class="header-sub">by テツヤ｜全10項目・クリックでチェック可能</p>
+  </div>
+
+  <div class="message-box">
+    📝 このチェックリストは、私が24時間で250万インプレッションを達成した投稿を振り返って作りました。投稿ボタンを押す前に、10項目すべてを確認する習慣をつけてください。チェックが多いほど、バズの確率は上がります。
+  </div>
+
+  <!-- セクション1 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-num">1</div>
+      <div class="section-label">書き出し・ファーストインプレッション<span>最重要ゾーン</span></div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">📌 書き出しの1行で「続きを読みたい」と思えるか</div>
+          <div class="check-sub">自分が読者だとしたら、この書き出しでスクロールを止めるか？ 止まらないなら書き直し。</div>
+        </div>
+        <div class="priority high">最重要</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">❓ 「なぜ？」「どういうこと？」という疑問が生まれるか</div>
+          <div class="check-sub">読者に"続きへの引力"を感じさせる書き出しになっているかを確認。</div>
+        </div>
+        <div class="priority high">最重要</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- セクション2 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-num">2</div>
+      <div class="section-label">内容・感情<span>心を動かすか</span></div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">💬 「共感」か「驚き」のどちらかが含まれているか</div>
+          <div class="check-sub">「わかる！」か「え、知らなかった！」の感情を起こせる内容か確認する。</div>
+        </div>
+        <div class="priority high">最重要</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">🧍 自分の体験・感情が入っているか</div>
+          <div class="check-sub">情報のまとめではなく「テツヤが経験したこと」が入っているか。体験談が最強の武器。</div>
+        </div>
+        <div class="priority mid">重要</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">🔢 具体的な数字・固有名詞が入っているか</div>
+          <div class="check-sub">「しばらく後」→「3ヶ月後」、「増えた」→「200人から2,800人」のように具体化する。</div>
+        </div>
+        <div class="priority mid">重要</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- セクション3 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-num">3</div>
+      <div class="section-label">シェア・拡散設計<span>広がる仕組みがあるか</span></div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">🔁 「誰かに教えたい」と思える内容か</div>
+          <div class="check-sub">「〇〇さんに送りたい」と思ってもらえるか。リポストの動機は"誰かへのシェア"。</div>
+        </div>
+        <div class="priority high">最重要</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">📢 今のタイムラインの"温度感"と合っているか</div>
+          <div class="check-sub">今日のタイムラインで似たテーマが流れていないか確認。流れに乗ることも重要な設計。</div>
+        </div>
+        <div class="priority mid">重要</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- セクション4 -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-num">4</div>
+      <div class="section-label">タイミング・仕上げ<span>最後の確認</span></div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">⏰ ゴールデンタイム（7〜8時 / 12〜13時 / 21〜23時）に投稿するか</div>
+          <div class="check-sub">どれだけ良い投稿でも、誰も見ていない時間帯に出すと初速が出ない。</div>
+        </div>
+        <div class="priority mid">重要</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">👁️ 投稿後5分にスマホを手放さずいられるか</div>
+          <div class="check-sub">初速チェックのために、投稿後5分はすぐ確認できる状況で投稿する。</div>
+        </div>
+        <div class="priority mid">重要</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg width="13" height="10" viewBox="0 0 13 10" fill="none"><path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="check-text">
+          <div class="check-main">✍️ 誤字脱字・読みにくい箇所がないか</div>
+          <div class="check-sub">投稿前に必ず声に出して読む。声に出すと「読みにくい文章」がすぐわかる。</div>
+        </div>
+        <div class="priority mid">重要</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- スコアボード -->
+  <div class="score-box" id="scoreBox">
+    <div>
+      <div class="score-label">チェック完了</div>
+      <div><span class="score-num" id="scoreNum">0</span><span class="score-total"> / 10</span></div>
+    </div>
+    <div class="score-bar-wrap">
+      <div class="score-bar-bg">
+        <div class="score-bar" id="scoreBar" style="width:0%"></div>
+      </div>
+      <div class="score-message" id="scoreMessage">チェックを入れてみましょう 👆</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>by テツヤ｜購入者限定特典①</strong><br>
+    無断転載・二次配布はご遠慮ください
+  </div>
+
+</div>
+
+<script>
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    updateScore();
+  }
+
+  function updateScore() {
+    const total = document.querySelectorAll('.check-item').length;
+    const done = document.querySelectorAll('.check-item.checked').length;
+    document.getElementById('scoreNum').textContent = done;
+    document.getElementById('scoreBar').style.width = (done / total * 100) + '%';
+
+    const messages = {
+      0: 'チェックを入れてみましょう 👆',
+      1: 'スタート！続けましょう ✊',
+      2: '少しずつ確認中…',
+      3: '3つクリア！調子いいです 👍',
+      4: '半分近づいてきた！',
+      5: '折り返し地点！あと半分 🔥',
+      6: '6つクリア！かなり良い投稿です',
+      7: '7つ！バズの予感がしてきた ⚡',
+      8: '8つ！かなり完成度が高い',
+      9: 'あと1つ！ほぼ完璧 🎯',
+      10: '全10項目クリア！投稿ボタンを押そう 🚀'
+    };
+    document.getElementById('scoreMessage').textContent = messages[done] || '';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初速チェックテンプレート｜テツヤ特典②</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0A0F1E;
+    --card: #111827;
+    --border: #1F2937;
+    --yellow: #FBBF24;
+    --green: #10B981;
+    --red: #EF4444;
+    --orange: #F59E0B;
+    --blue: #3B82F6;
+    --text: #F9FAFB;
+    --muted: #6B7280;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0D1B3E 0%, #1a0a2e 100%);
+    padding: 36px 40px 28px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(251,191,36,0.2) 0%, transparent 70%);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.3;
+    position: relative;
+  }
+  .header h1 span { color: var(--yellow); }
+  .header-sub { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+  .intro {
+    background: rgba(251,191,36,0.06);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: 10px;
+    margin: 24px 40px;
+    padding: 16px 20px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(249,250,251,0.8);
+  }
+
+  /* 入力フォーム */
+  .input-section {
+    padding: 0 40px 24px;
+  }
+  .input-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .input-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .input-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .input-field {
+    background: var(--bg);
+    border: 1px solid #374151;
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    width: 100%;
+    padding: 6px 10px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .input-field:focus { border-color: var(--yellow); }
+  .input-field::placeholder { color: #374151; }
+  .input-unit {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* 判定ボタン */
+  .judge-btn {
+    display: block;
+    margin: 20px 40px 0;
+    width: calc(100% - 80px);
+    background: var(--yellow);
+    color: #000;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .judge-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .judge-btn:active { transform: translateY(0); }
+
+  /* 判定結果 */
+  .result-box {
+    margin: 20px 40px 0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: none;
+  }
+  .result-box.good { background: rgba(16,185,129,0.1); border: 1.5px solid var(--green); }
+  .result-box.mid { background: rgba(245,158,11,0.1); border: 1.5px solid var(--orange); }
+  .result-box.bad { background: rgba(239,68,68,0.1); border: 1.5px solid var(--red); }
+
+  .result-status {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .good .result-status { color: var(--green); }
+  .mid .result-status { color: var(--orange); }
+  .bad .result-status { color: var(--red); }
+
+  .result-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .result-action {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(249,250,251,0.85);
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 28px 40px; }
+
+  /* 判断基準テーブル */
+  .table-section { padding: 0 40px 28px; }
+  .table-title {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .table-title span { color: var(--yellow); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  td {
+    background: rgba(17,24,39,0.5);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tag.g { background: rgba(16,185,129,0.15); color: var(--green); }
+  .tag.m { background: rgba(245,158,11,0.15); color: var(--orange); }
+  .tag.b { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  /* メモ欄 */
+  .memo-section { padding: 0 40px 28px; }
+  .memo-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .memo-area {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    padding: 14px 16px;
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    line-height: 1.7;
+  }
+  .memo-area:focus { border-color: var(--yellow); }
+  .memo-area::placeholder { color: #374151; }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .footer strong { color: var(--yellow); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="badge">購入者限定特典 ②</div>
+    <h1>投稿後5分で判断する<br><span>初速チェックテンプレート</span></h1>
+    <p class="header-sub">by テツヤ｜数値を入力するだけで自動判定</p>
+  </div>
+
+  <div class="intro">
+    ⚡ 投稿直後の5分間が、バズるかどうかを左右します。このテンプレートに数値を入力すると、今の投稿の状態を即座に判定します。「なんとなく見る」ではなく「判断基準を持って見る」ことで、次の行動が明確になります。
+  </div>
+
+  <!-- 入力欄 -->
+  <div class="input-section">
+    <div class="input-title">📊 投稿後5分の数値を入力</div>
+    <div class="input-grid">
+      <div class="input-item">
+        <div class="input-label">インプレッション数</div>
+        <div class="input-row">
+          <input type="number" class="input-field" id="imp" placeholder="0" min="0">
+          <span class="input-unit">表示</span>
+        </div>
+      </div>
+      <div class="input-item">
+        <div class="input-label">いいね数</div>
+        <div class="input-row">
+          <input type="number" class="input-field" id="like" placeholder="0" min="0">
+          <span class="input-unit">件</span>
+        </div>
+      </div>
+      <div class="input-item">
+        <div class="input-label">リポスト数</div>
+        <div class="input-row">
+          <input type="number" class="input-field" id="rt" placeholder="0" min="0">
+          <span class="input-unit">件</span>
+        </div>
+      </div>
+      <div class="input-item">
+        <div class="input-label">コメント数</div>
+        <div class="input-row">
+          <input type="number" class="input-field" id="comment" placeholder="0" min="0">
+          <span class="input-unit">件</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="judge-btn" onclick="judge()">⚡ 今すぐ初速を判定する</button>
+
+  <div class="result-box" id="resultBox">
+    <div class="result-status" id="resultStatus"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-action" id="resultAction"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 判断基準テーブル -->
+  <div class="table-section">
+    <div class="table-title">📋 <span>初速の判断基準表</span>（5分後・目安）</div>
+    <table>
+      <thead>
+        <tr>
+          <th>状態</th>
+          <th>インプ</th>
+          <th>いいね</th>
+          <th>リポスト</th>
+          <th>推奨アクション</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag g">🔥 好調</span></td>
+          <td>100以上</td>
+          <td>3以上</td>
+          <td>1以上</td>
+          <td>リプライで補足コメントを追加。勢いを加速させる。</td>
+        </tr>
+        <tr>
+          <td><span class="tag m">😐 普通</span></td>
+          <td>50〜99</td>
+          <td>1〜2</td>
+          <td>0</td>
+          <td>様子見。フォロワーにリプライで反応を促してもOK。</td>
+        </tr>
+        <tr>
+          <td><span class="tag b">😞 不調</span></td>
+          <td>50以下</td>
+          <td>0</td>
+          <td>0</td>
+          <td>書き出しorタイミングを再検討。次の投稿に活かす。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- メモ欄 -->
+  <div class="memo-section">
+    <div class="memo-label">📝 分析メモ（今回の投稿の気づきを記録）</div>
+    <textarea class="memo-area" placeholder="例）書き出しが弱かったかも。次は「〇〇した結果…」という書き方を試す。投稿時間は21時が良かった。"></textarea>
+  </div>
+
+  <div class="footer">
+    <strong>by テツヤ｜購入者限定特典②</strong><br>
+    無断転載・二次配布はご遠慮ください
+  </div>
+</div>
+
+<script>
+function judge() {
+  const imp = parseInt(document.getElementById('imp').value) || 0;
+  const like = parseInt(document.getElementById('like').value) || 0;
+  const rt = parseInt(document.getElementById('rt').value) || 0;
+  const comment = parseInt(document.getElementById('comment').value) || 0;
+
+  const box = document.getElementById('resultBox');
+  const status = document.getElementById('resultStatus');
+  const title = document.getElementById('resultTitle');
+  const action = document.getElementById('resultAction');
+
+  box.style.display = 'block';
+  box.className = 'result-box';
+
+  let score = 0;
+  if (imp >= 100) score += 3;
+  else if (imp >= 50) score += 1;
+  if (like >= 3) score += 3;
+  else if (like >= 1) score += 1;
+  if (rt >= 1) score += 2;
+  if (comment >= 1) score += 2;
+
+  if (score >= 6) {
+    box.classList.add('good');
+    status.textContent = '🔥 判定：好調';
+    title.textContent = 'バズの予感あり！追い打ちをかけよう';
+    action.innerHTML = `
+      ✅ <strong>今すぐやること</strong><br>
+      リプライで「補足コメント」を追加してください。アルゴリズムに「反応が続いている」と認識させることで、さらに多くの人に表示されます。<br><br>
+      💬 補足例：「もう少し詳しく言うと…」「実はこれが一番大事で…」のように、本文の続きになる内容を1〜2文追加するのが効果的です。
+    `;
+  } else if (score >= 2) {
+    box.classList.add('mid');
+    status.textContent = '😐 判定：普通';
+    title.textContent = '様子見。でも諦めるのはまだ早い';
+    action.innerHTML = `
+      ⏰ <strong>10〜15分後にもう一度確認</strong><br>
+      初速が普通でも、じわじわ伸びることがあります。しばらく様子を見てから判断しましょう。<br><br>
+      💡 <strong>できること</strong>：フォロワーに「どう思いますか？」などリプライで話しかけると、反応が生まれることがあります。コメントが1件つくだけでアルゴリズムが反応することも。
+    `;
+  } else {
+    box.classList.add('bad');
+    status.textContent = '😞 判定：不調';
+    title.textContent = '今回は学びのターン。原因を特定しよう';
+    action.innerHTML = `
+      🔍 <strong>確認すること（3つ）</strong><br>
+      ① 書き出しは「続きを読みたい」と思わせるものだったか？<br>
+      ② 投稿時間はゴールデンタイムだったか？（7〜8時・12〜13時・21〜23時）<br>
+      ③ 今日のタイムラインの温度感と合っていたか？<br><br>
+      📝 原因が特定できたら、下のメモ欄に記録して次回に活かしてください。削除しなくてOK。
+    `;
+  }
+}
+</script>
+</body>
+</html>
